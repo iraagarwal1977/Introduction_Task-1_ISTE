@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me</title>
+<style>
+body { font-family: Arial, sans-serif; background: #000000; color: #ffffff; text-align: center; margin: 0; padding: 40px 20px; }
+.page { display: none; }
+.page.active { display: block; }
+button { font-size: 16px; padding: 10px 24px; margin: 8px; cursor: pointer; border: 1px solid #26ff00; background: #000000; color: #ffffff; }
+button:disabled { cursor: default; }
+#maintenance { color: red; min-height: 20px; }
+#goldfish { color: red; min-height: 20px; }
+#hamster { width: 500px; max-width: 80%; }
+.card { border: 2px solid #26ff00; max-width: 500px; margin: 20px auto; padding: 20px; }
+.result { font-weight: bold; }
+.correct { color: green; }
+.wrong { color: red; }
+.more { display: none; }
+</style>
+</head>
+<body>
+
+<div id="page1" class="page active">
+  <h1>Do you want to know more about me?</h1>
+  <button onclick="show('page2')">Yes</button>
+  <button onclick="no()">No</button>
+  <p id="maintenance"></p>
+</div>
+
+<div id="page2" class="page">
+  <img id="hamster" src="hamster.png" alt="hamster">
+  <h2>Do you remember this hamster?</h2>
+  <button onclick="show('page3')">Yes</button>
+  <button onclick="goldfish()">No</button>
+  <p id="goldfish"></p>
+</div>
+
+<div id="page3" class="page">
+  <h1>Ira Agarwal</h1>
+  <h2>Branch: CSE</h2>
+  <h2>Year: 1st Year</h2>
+  <h2>Hometown: Ghaziabad, UP</h2>
+  <br>
+  <h3>Can you guess my hobbies?</h3>
+
+  <div class="card">
+    <p>Hobby 1</p>
+    <button onclick="pick(this, false)">Cricket</button>
+    <button onclick="pick(this, true)">Football</button>
+    <p class="result"></p>
+    <p class="more">I'm actually in the college football team</p>
+  </div>
+
+  <div class="card">
+    <p>Hobby 2</p>
+    <button onclick="pick(this, true)">Composing English songs and poems</button>
+    <button onclick="pick(this, false)">Drawing</button>
+    <p class="result"></p>
+    <p class="more">If songwriting was a more glorious job than what it is right now, I would've surely pursued it</p>
+  </div>
+
+  <div class="card">
+    <p>Hobby 3</p>
+    <button onclick="pick(this, false)">Weightlifting</button>
+    <button onclick="pick(this, true)">Calisthenics</button>
+    <p class="result"></p>
+    <p class="more">I would choose calisthenics over gym anyday, mobility+strength>>>raw strength</p>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function no() {
+  document.getElementById('maintenance').textContent = 'Sorry, this button is under maintenance.';
+}
+
+function goldfish() {
+  document.getElementById('goldfish').textContent = 'Memory of a goldfish, I see.';
+}
+
+function pick(btn, isCorrect) {
+  const card = btn.parentElement;
+  card.querySelectorAll('button').forEach(b => b.disabled = true);
+  const result = card.querySelector('.result');
+  result.textContent = isCorrect ? 'Correct!' : 'Wrong, It was the other one.';
+  result.className = 'result ' + (isCorrect ? 'correct' : 'wrong');
+  card.querySelector('.more').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
